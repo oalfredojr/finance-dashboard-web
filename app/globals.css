@@ -171,3 +171,12 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #334155 transparent;
 }
+
+/* Summary cards keep their dark gradient in both themes, so their
+   white text must not be remapped by the light-theme overrides. */
+body.light .summary-card .text-white {
+  color: #ffffff !important;
+}
+body.light .summary-card .text-white\/80 {
+  color: rgb(255 255 255 / 0.8) !important;
+}
