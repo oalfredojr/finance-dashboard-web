@@ -31,11 +31,12 @@ function LoginForm() {
         nextPath
       )
     } catch (error) {
+      const apiMessage = getApiErrorMessage(error, '')
       setError(
-        getApiErrorMessage(
-          error,
-          'Erro ao fazer login. Verifique suas credenciais.'
-        )
+        /invalid email or password/i.test(apiMessage)
+          ? 'E-mail ou senha inválidos. Confira e tente de novo.'
+          : apiMessage ||
+              'Erro ao fazer login. Verifique suas credenciais.'
       )
     } finally {
       setLoading(false)

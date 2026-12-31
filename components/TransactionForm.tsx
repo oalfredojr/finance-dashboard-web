@@ -57,12 +57,10 @@ export function TransactionForm({
     if (parsed !== null) setAmount(formatBRL(parsed))
   }
 
-  const handleAmountFocus = () => {
-    if (!amount) return
-    const parsed = parseBRL(amount)
-    if (parsed !== null) {
-      setAmount(parsed.toFixed(2).replace('.', ','))
-    }
+  const handleAmountFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+    // Select the whole value so typing replaces it instead of appending
+    // to the formatted amount (e.g. "5000,00" + "350,00").
+    event.target.select()
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
