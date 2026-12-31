@@ -1,6 +1,7 @@
 'use client'
 
 import { ReactNode } from 'react'
+import { formatCurrency } from '@/lib/finance'
 
 interface SummaryCardProps {
   title: string
@@ -19,17 +20,14 @@ export function SummaryCard({
   iconBgClass,
   iconColorClass,
 }: SummaryCardProps) {
-  const formattedAmount = new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(amount)
+  const formattedAmount = formatCurrency(amount)
 
   return (
-    <div className={`rounded-[2rem] p-6 shadow-lg shadow-black/10 ${bgClass}`}>
+    <div className={`group rounded-[2rem] border border-white/5 p-6 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30 ${bgClass}`}>
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-white/80">{title}</p>
-          <p className="mt-4 text-3xl font-semibold text-white">{formattedAmount}</p>
+          <p className="mt-4 text-3xl font-semibold tracking-tight text-white tabular-nums">{formattedAmount}</p>
         </div>
         <div className={`rounded-2xl p-4 ${iconBgClass} ${iconColorClass}`}>
           {icon}

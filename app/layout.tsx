@@ -5,8 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Simple Finance Dashboard',
-  description: 'Dashboard financeiro simples e elegante',
+  title: 'Simple Finance — Dashboard Financeiro',
+  description: 'Acompanhe ganhos, gastos e investimentos em um só lugar.',
 }
 
 export default function RootLayout({

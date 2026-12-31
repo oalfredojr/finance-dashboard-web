@@ -11,7 +11,7 @@ import {
 } from '@/components'
 import { useAuth, useTransactions } from '@/lib/hooks'
 import { User, Transaction } from '@/lib/types'
-import { filterTransactionsByPeriod, MONTH_NAMES, sanitizeCsvCell, summarizeTransactions } from '@/lib/finance'
+import { filterTransactionsByPeriod, MONTH_NAMES, sanitizeCsvCell, summarizeTransactions, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
 import { DollarSign, Slash, Wallet, PiggyBank } from 'lucide-react'
 
 export default function DashboardPage() {
@@ -74,11 +74,7 @@ export default function DashboardPage() {
           month: 'short',
           year: 'numeric',
         }),
-        transaction.type === 'EARNING'
-          ? 'Ganho'
-          : transaction.type === 'EXPENSE'
-          ? 'Gasto'
-          : 'Investimento',
+        TRANSACTION_TYPE_LABELS[transaction.type],
         transaction.amount.toFixed(2).replace('.', ','),
       ]),
     ]
@@ -135,11 +131,16 @@ export default function DashboardPage() {
         <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto bg-black">
+        <div className="flex-1 overflow-y-auto bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_55%)] bg-slate-950">
           <div className="p-8 max-w-7xl mx-auto">
             {loading ? (
-              <div className="flex items-center justify-center h-96">
-                <p className="text-gray-400">Carregando...</p>
+              <div className="animate-pulse" aria-label="Carregando">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="h-36 rounded-[2rem] bg-slate-900/80" />
+                  ))}
+                </div>
+                <div className="h-96 rounded-[2rem] bg-slate-900/60" />
               </div>
             ) : loadError ? (
               <div role="alert" className="mx-auto mt-12 max-w-xl rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-rose-100">
@@ -154,14 +155,14 @@ export default function DashboardPage() {
             ) : (
               <>
                 {/* Summary Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
                   <SummaryCard
                     title="Ganhos"
                     amount={summary?.total_earnings || 0}
                     icon={
                       <DollarSign className="w-6 h-6" />
                     }
-                    bgClass="bg-emerald-950"
+                    bgClass="bg-gradient-to-br from-emerald-950 to-slate-950"
                     iconBgClass="bg-emerald-700"
                     iconColorClass="text-emerald-200"
                   />
@@ -171,7 +172,7 @@ export default function DashboardPage() {
                     icon={
                       <Slash className="w-6 h-6" />
                     }
-                    bgClass="bg-rose-950"
+                    bgClass="bg-gradient-to-br from-rose-950 to-slate-950"
                     iconBgClass="bg-rose-700"
                     iconColorClass="text-rose-200"
                   />
@@ -181,7 +182,7 @@ export default function DashboardPage() {
                     icon={
                       <Wallet className="w-6 h-6" />
                     }
-                    bgClass="bg-slate-900"
+                    bgClass="bg-gradient-to-br from-slate-800 to-slate-950"
                     iconBgClass="bg-slate-800"
                     iconColorClass="text-slate-200"
                   />
@@ -191,7 +192,7 @@ export default function DashboardPage() {
                     icon={
                       <PiggyBank className="w-6 h-6" />
                     }
-                    bgClass="bg-sky-950"
+                    bgClass="bg-gradient-to-br from-sky-950 to-slate-950"
                     iconBgClass="bg-sky-700"
                     iconColorClass="text-sky-200"
                   />
