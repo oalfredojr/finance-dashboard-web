@@ -4,6 +4,7 @@ import { useState, useLayoutEffect } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useAuth } from '@/lib/hooks'
 import { User } from '@/lib/types'
+import { MONTH_NAMES } from '@/lib/finance'
 
 interface HeaderProps {
   selectedMonth?: string
@@ -52,20 +53,7 @@ export function Header({
     document.body.classList.toggle('light', !nextDark)
   }
 
-  const months = [
-    'Janeiro',
-    'Fevereiro',
-    'Março',
-    'Abril',
-    'Maio',
-    'Junho',
-    'Julho',
-    'Agosto',
-    'Setembro',
-    'Outubro',
-    'Novembro',
-    'Dezembro',
-  ]
+  const months = MONTH_NAMES
 
   return (
     <div className="bg-slate-950 border-b border-slate-800 px-8 py-6">

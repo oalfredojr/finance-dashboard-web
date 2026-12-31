@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Sidebar, Header } from '@/components'
 import { useAuth, useTransactions } from '@/lib/hooks'
 import { Transaction } from '@/lib/types'
-import { filterTransactionsByPeriod, MONTH_NAMES } from '@/lib/finance'
+import { filterTransactionsByPeriod, formatCurrency, MONTH_NAMES, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
 import {
   BarChart,
   Bar,
@@ -23,17 +23,8 @@ const months = MONTH_NAMES
 
 const monthLabels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(value)
-
-const getTypeLabel = (type: string) => {
-  if (type === 'EARNING') return 'Ganho'
-  if (type === 'EXPENSE') return 'Gasto'
-  return 'Investimento'
-}
+const getTypeLabel = (type: keyof typeof TRANSACTION_TYPE_LABELS) =>
+  TRANSACTION_TYPE_LABELS[type]
 
 export default function AnalisePage() {
   const router = useRouter()

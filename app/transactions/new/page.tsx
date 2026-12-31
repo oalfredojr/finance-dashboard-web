@@ -5,18 +5,14 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth, useTransactions } from '@/lib/hooks'
 import { CreateTransactionRequest, User } from '@/lib/types'
-import { getLocalDateInputValue } from '@/lib/finance'
+import { formatCurrency, getLocalDateInputValue } from '@/lib/finance'
 
 const today = getLocalDateInputValue()
 
 const formatBRL = (value: number | string) => {
   const number = typeof value === 'string' ? Number(value.replace(/\D+/g, '').replace(/,/, '.')) : value
   if (Number.isNaN(number)) return ''
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    minimumFractionDigits: 2,
-  }).format(number)
+  return formatCurrency(number)
 }
 
 const parseBRL = (value: string) => {

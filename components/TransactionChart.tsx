@@ -1,6 +1,7 @@
 'use client'
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
+import { formatCurrency } from '@/lib/finance'
 
 interface TransactionChartProps {
   expenses: number
@@ -35,14 +36,6 @@ export function TransactionChart({
 
   const dominant = data.reduce((best, item) => (item.value > best.value ? item : best), data[0])
   const COLORS = ['#10b981', '#ef4444', '#3b82f6']
-
-  const formatCurrency = (value: number | null | undefined) => {
-    if (!value) return 'R$ 0,00'
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-    }).format(value)
-  }
 
   return (
     <div className="bg-slate-950 rounded-[2rem] border border-slate-800 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">

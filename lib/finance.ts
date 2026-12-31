@@ -1,4 +1,4 @@
-import { Transaction } from './types'
+import { Transaction, TransactionType } from './types'
 
 export const MONTH_NAMES = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -24,13 +24,13 @@ export function filterTransactionsByPeriod(
 export function summarizeTransactions(transactions: Transaction[]) {
   const total_earnings = transactions
     .filter((transaction) => transaction.type === 'EARNING')
-    .reduce((sum, transaction) => sum + transaction.amount, 0)
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0)
   const total_expenses = transactions
     .filter((transaction) => transaction.type === 'EXPENSE')
-    .reduce((sum, transaction) => sum + transaction.amount, 0)
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0)
   const total_investments = transactions
     .filter((transaction) => transaction.type === 'INVESTMENT')
-    .reduce((sum, transaction) => sum + transaction.amount, 0)
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0)
 
   return {
     total_earnings,
@@ -42,4 +42,18 @@ export function summarizeTransactions(transactions: Transaction[]) {
 
 export function sanitizeCsvCell(value: string): string {
   return /^[\s]*[=+\-@\t\r]/.test(value) ? `'${value}` : value
+}
+const currencyFormatter = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+})
+
+export function formatCurrency(value: number | null | undefined): string {
+  return currencyFormatter.format(value ?? 0)
+}
+
+export const TRANSACTION_TYPE_LABELS: Record<TransactionType, string> = {
+  EARNING: 'Ganho',
+  EXPENSE: 'Gasto',
+  INVESTMENT: 'Investimento',
 }

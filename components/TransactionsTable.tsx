@@ -2,6 +2,7 @@
 
 import { Transaction } from '@/lib/types'
 import { Trash2, Plus, ArrowUpRight, Pencil } from 'lucide-react'
+import { formatCurrency, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
 
 interface TransactionsTableProps {
   transactions: Transaction[]
@@ -22,31 +23,12 @@ export function TransactionsTable({
 }: TransactionsTableProps) {
   
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'EARNING':
-        return (
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-        )
-      case 'EXPENSE':
-        return (
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-rose-400" />
-        )
-      case 'INVESTMENT':
-        return (
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-sky-400" />
-        )
-      default:
-        return null
-    }
-  }
+  const TYPE_META = {
+    EARNING: { dot: 'bg-emerald-400', amount: 'text-emerald-300' },
+    EXPENSE: { dot: 'bg-rose-400', amount: 'text-rose-300' },
+    INVESTMENT: { dot: 'bg-sky-400', amount: 'text-sky-300' },
+  } as const
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-    }).format(value)
-  }
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
@@ -55,19 +37,6 @@ export function TransactionsTable({
       month: 'short',
       year: 'numeric',
     })
-  }
-
-  const getAmountColor = (type: string) => {
-    switch (type) {
-      case 'EARNING':
-        return 'text-emerald-300'
-      case 'EXPENSE':
-        return 'text-rose-300'
-      case 'INVESTMENT':
-        return 'text-sky-300'
-      default:
-        return 'text-white'
-    }
   }
 
   return (
@@ -126,21 +95,17 @@ export function TransactionsTable({
               >
                 <td className="py-4 px-4">
                   <div className="flex items-center gap-3">
-                    {getTypeIcon(transaction.type)}
+                    <span className={`inline-flex h-2.5 w-2.5 shrink-0 rounded-full ${TYPE_META[transaction.type].dot}`} />
                     <div>
                       <p className="text-white font-medium">{transaction.name}</p>
                       <p className="text-slate-500 text-sm uppercase tracking-[0.16em]">
-                        {transaction.type === 'EARNING'
-                          ? 'Ganho'
-                          : transaction.type === 'EXPENSE'
-                          ? 'Gasto'
-                          : 'Investimento'}
+                        {TRANSACTION_TYPE_LABELS[transaction.type]}
                       </p>
                     </div>
                   </div>
                 </td>
                 <td className="py-4 px-4 text-slate-400 text-sm">{formatDate(transaction.date)}</td>
-                <td className={`py-4 px-4 text-right text-sm font-semibold ${getAmountColor(transaction.type)}`}>
+                <td className={`py-4 px-4 text-right text-sm font-semibold ${TYPE_META[transaction.type].amount} tabular-nums`}>
                   {formatCurrency(transaction.amount)}
                 </td>
                 {showActions && (

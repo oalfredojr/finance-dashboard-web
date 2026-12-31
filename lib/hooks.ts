@@ -8,8 +8,6 @@ import {
   RegisterRequest,
   User,
   Transaction,
-  DashboardSummary,
-  DashboardSummaryAPI,
   CreateTransactionRequest,
 } from './types'
 
@@ -87,48 +85,4 @@ export const useTransactions = () => {
     () => ({ getTransactions, createTransaction, updateTransaction, deleteTransaction }),
     [getTransactions, createTransaction, updateTransaction, deleteTransaction]
   )
-}
-
-export const useDashboard = () => {
-  const getDashboardSummary = async (
-    userId: string,
-    filters = {}
-  ): Promise<DashboardSummary> => {
-    try {
-      const response = await api.get(`/transactions/dashboard/${userId}`, {
-        params: filters,
-      })
-      const data: DashboardSummaryAPI = response.data
-      return {
-        total_earnings: data.totals.EARNING,
-        total_expenses: data.totals.EXPENSE,
-        total_investments: data.totals.INVESTMENT,
-        net_balance: data.balance,
-      }
-    } catch (error) {
-      console.warn('Usando dados mock para dashboard', error)
-      return {
-        total_earnings: 0,
-        total_expenses: 0,
-        total_investments: 0,
-        net_balance: 0,
-      }
-    }
-  }
-
-  return { getDashboardSummary }
-}
-
-export const useUser = () => {
-  const getUserById = async (userId: string): Promise<User> => {
-    const response = await api.get(`/users/${userId}`)
-    return response.data
-  }
-
-  const updateUser = async (userId: string, data: Partial<User>): Promise<User> => {
-    const response = await api.patch(`/users/${userId}`, data)
-    return response.data
-  }
-
-  return { getUserById, updateUser }
 }
