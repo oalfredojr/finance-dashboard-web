@@ -84,20 +84,20 @@ export default function AnalisePage() {
         const monthTransactions = filterTransactionsByPeriod(transactions, index, selectedYear)
       const totalEarnings = monthTransactions
         .filter((item) => item.type === 'EARNING')
-        .reduce((sum, item) => sum + item.amount, 0)
+        .reduce((sum, item) => sum + Number(item.amount), 0)
       const totalExpenses = monthTransactions
         .filter((item) => item.type === 'EXPENSE')
-        .reduce((sum, item) => sum + item.amount, 0)
+        .reduce((sum, item) => sum + Number(item.amount), 0)
       const totalInvestments = monthTransactions
         .filter((item) => item.type === 'INVESTMENT')
-        .reduce((sum, item) => sum + item.amount, 0)
+        .reduce((sum, item) => sum + Number(item.amount), 0)
 
       return {
         month: monthLabels[index],
         Ganhos: totalEarnings,
         Gastos: totalExpenses,
         Investimentos: totalInvestments,
-        Saldo: totalEarnings - totalExpenses,
+        Saldo: totalEarnings - totalExpenses - totalInvestments,
       }
     })
   }, [transactions, selectedYear])
@@ -111,22 +111,22 @@ export default function AnalisePage() {
   const highestExpense = useMemo(() => {
     return selectedMonthTransactions
       .filter((transaction) => transaction.type === 'EXPENSE')
-      .sort((a, b) => b.amount - a.amount)[0]
+      .sort((a, b) => Number(b.amount) - Number(a.amount))[0]
   }, [selectedMonthTransactions])
 
   const highestEarning = useMemo(() => {
     return selectedMonthTransactions
       .filter((transaction) => transaction.type === 'EARNING')
-      .sort((a, b) => b.amount - a.amount)[0]
+      .sort((a, b) => Number(b.amount) - Number(a.amount))[0]
   }, [selectedMonthTransactions])
 
   const totalsByMonth = useMemo(() => {
     const earnings = selectedMonthTransactions
       .filter((transaction) => transaction.type === 'EARNING')
-      .reduce((sum, item) => sum + item.amount, 0)
+      .reduce((sum, item) => sum + Number(item.amount), 0)
     const expenses = selectedMonthTransactions
       .filter((transaction) => transaction.type === 'EXPENSE')
-      .reduce((sum, item) => sum + item.amount, 0)
+      .reduce((sum, item) => sum + Number(item.amount), 0)
     return { earnings, expenses }
   }, [selectedMonthTransactions])
 
@@ -149,10 +149,13 @@ export default function AnalisePage() {
   }, [monthlyData])
 
   const topTransactions = useMemo(() => {
-    return [...transactions]
-      .sort((a, b) => b.amount - a.amount)
+    return transactions
+      .filter((transaction) =>
+        transaction.date.startsWith(`${selectedYear}-`)
+      )
+      .sort((a, b) => Number(b.amount) - Number(a.amount))
       .slice(0, 5)
-  }, [transactions])
+  }, [transactions, selectedYear])
 
   if (!mounted) {
     return null
@@ -160,12 +163,12 @@ export default function AnalisePage() {
 
   if (loading) {
     return (
-      <div suppressHydrationWarning className="flex h-screen">
+      <div suppressHydrationWarning className="flex h-dvh">
         <Sidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
           <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
           <div className="flex-1 overflow-y-auto bg-black">
-            <div className="p-8 max-w-7xl mx-auto">
+            <div className="p-4 sm:p-8 max-w-7xl mx-auto">
               <div className="flex items-center justify-center h-96">
                 <p className="text-slate-300">Carregando análise...</p>
               </div>
@@ -179,11 +182,11 @@ export default function AnalisePage() {
   if (loadError) {
     const currentUser = getCurrentUser()
     return (
-      <div className="flex h-screen">
+      <div className="flex h-dvh">
         <Sidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
           <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
-          <main className="flex flex-1 items-center justify-center p-8">
+          <main className="flex flex-1 items-center justify-center p-4 sm:p-8">
             <div role="alert" className="max-w-lg rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-rose-100">
               <p>{loadError}</p>
               <button
@@ -200,12 +203,12 @@ export default function AnalisePage() {
   }
 
   return (
-    <div suppressHydrationWarning className="flex h-screen">
+    <div suppressHydrationWarning className="flex h-dvh">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
         <div className="flex-1 overflow-y-auto bg-black">
-          <div className="p-8 max-w-7xl mx-auto">
+          <div className="p-4 sm:p-8 max-w-7xl mx-auto">
             <div className="flex flex-col gap-8">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
@@ -223,9 +226,9 @@ export default function AnalisePage() {
                   </p>
                 </div>
                 <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
-                  <p className="text-sm text-slate-400 uppercase tracking-[0.24em]">Taxa de economia</p>
+                  <p className="text-sm text-slate-400 uppercase tracking-[0.24em]">Taxa de economia do mês</p>
                   <p className="mt-4 text-5xl font-semibold text-white">{Math.round(economyRate)}%</p>
-                  <p className="mt-2 text-sm text-slate-500">Com base nos ganhos do mês</p>
+                  <p className="mt-2 text-sm text-slate-400">(Ganhos − gastos) ÷ ganhos de {selectedMonth} de {selectedYear}; investimentos não entram no cálculo.</p>
                 </div>
               </div>
 
@@ -233,7 +236,7 @@ export default function AnalisePage() {
                 <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <div className="flex items-center justify-between mb-6">
                     <div>
-                      <h2 className="text-white text-2xl font-semibold">Receita mensal</h2>
+                      <h2 className="text-white text-2xl font-semibold">Movimentação mensal</h2>
                       <p className="text-sm text-slate-500 mt-1">Ganhos, gastos e investimentos ao longo do ano.</p>
                     </div>
                   </div>
@@ -273,7 +276,7 @@ export default function AnalisePage() {
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-white text-2xl font-semibold">Ranking de transações</h2>
-                    <p className="text-sm text-slate-500 mt-1">As maiores transações do ano.</p>
+                    <p className="text-sm text-slate-400 mt-1">As maiores transações de {selectedYear}.</p>
                   </div>
                 </div>
                 <div className="overflow-x-auto">
@@ -282,7 +285,7 @@ export default function AnalisePage() {
                       <tr>
                         <th className="text-left py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">Título</th>
                         <th className="text-left py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">Tipo</th>
-                        <th className="text-right py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">Quantidade</th>
+                        <th className="text-right py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">Valor</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -295,6 +298,11 @@ export default function AnalisePage() {
                       ))}
                     </tbody>
                   </table>
+                  {topTransactions.length === 0 && (
+                    <p className="py-8 text-center text-slate-400">
+                      Nenhuma transação em {selectedYear}.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

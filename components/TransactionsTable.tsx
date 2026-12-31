@@ -2,7 +2,7 @@
 
 import { Transaction } from '@/lib/types'
 import { Trash2, Plus, ArrowUpRight, Pencil } from 'lucide-react'
-import { formatCurrency, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
+import { formatCurrency, formatTransactionDate, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
 
 interface TransactionsTableProps {
   transactions: Transaction[]
@@ -30,17 +30,8 @@ export function TransactionsTable({
   } as const
 
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
-    return date.toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    })
-  }
-
   return (
-    <div className="bg-slate-950 rounded-[2rem] border border-slate-800 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+    <div className="bg-slate-950 rounded-[2rem] border border-slate-800 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6">
         <div>
@@ -78,7 +69,7 @@ export function TransactionsTable({
                 Data
               </th>
               <th className="text-right py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">
-                Quantidade
+                Valor
               </th>
               {showActions && (
                 <th className="text-right py-3 px-4 text-slate-400 font-semibold text-xs uppercase tracking-[0.2em]">
@@ -104,7 +95,7 @@ export function TransactionsTable({
                     </div>
                   </div>
                 </td>
-                <td className="py-4 px-4 text-slate-400 text-sm">{formatDate(transaction.date)}</td>
+                <td className="py-4 px-4 text-slate-400 text-sm">{formatTransactionDate(transaction.date)}</td>
                 <td className={`py-4 px-4 text-right text-sm font-semibold ${TYPE_META[transaction.type].amount} tabular-nums`}>
                   {formatCurrency(transaction.amount)}
                 </td>
@@ -114,7 +105,7 @@ export function TransactionsTable({
                         {onEdit && (
                           <button
                             onClick={() => onEdit(transaction.id)}
-                            className="inline-flex items-center justify-center rounded-xl bg-slate-800 p-2 text-slate-300 hover:bg-slate-700"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700"
                             aria-label={`Editar ${transaction.name}`}
                             title="Editar transação"
                           >
@@ -123,7 +114,7 @@ export function TransactionsTable({
                         )}
                         <button
                           onClick={() => onDelete?.(transaction.id)}
-                          className="inline-flex items-center justify-center rounded-xl bg-slate-800 p-2 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300"
                           aria-label={`Excluir ${transaction.name}`}
                           title="Excluir transação"
                         >

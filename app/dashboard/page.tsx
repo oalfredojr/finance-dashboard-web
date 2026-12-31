@@ -11,7 +11,8 @@ import {
 } from '@/components'
 import { useAuth, useTransactions } from '@/lib/hooks'
 import { User, Transaction } from '@/lib/types'
-import { filterTransactionsByPeriod, MONTH_NAMES, sanitizeCsvCell, summarizeTransactions, TRANSACTION_TYPE_LABELS } from '@/lib/finance'
+import { filterTransactionsByPeriod, MONTH_NAMES, sortTransactionsByDateDesc, summarizeTransactions } from '@/lib/finance'
+import { downloadTransactionsCsv } from '@/lib/csv'
 import { DollarSign, Slash, Wallet, PiggyBank } from 'lucide-react'
 
 export default function DashboardPage() {
@@ -65,31 +66,16 @@ export default function DashboardPage() {
 
   const handleExportTransactions = () => {
     if (!user) return
-    const rows = [
-      ['Título', 'Data', 'Tipo', 'Quantidade'],
-      ...filteredTransactions.map((transaction) => [
-          sanitizeCsvCell(transaction.name),
-        new Date(transaction.date).toLocaleDateString('pt-BR', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        }),
-        TRANSACTION_TYPE_LABELS[transaction.type],
-        transaction.amount.toFixed(2).replace('.', ','),
-      ]),
-    ]
-
-    const csvContent = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n')
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', `transacoes_${user.first_name.toLowerCase()}_${user.last_name.toLowerCase()}.csv`)
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    URL.revokeObjectURL(url)
+    downloadTransactionsCsv(
+      filteredTransactions,
+      `transacoes_${user.first_name.toLowerCase()}_${user.last_name.toLowerCase()}.csv`
+    )
   }
+
+  const recentTransactions = useMemo(
+    () => sortTransactionsByDateDesc(filteredTransactions).slice(0, 5),
+    [filteredTransactions]
+  )
 
   const summary = useMemo(() => summarizeTransactions(filteredTransactions), [filteredTransactions])
 
@@ -121,7 +107,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div suppressHydrationWarning className="flex h-screen">
+    <div suppressHydrationWarning className="flex h-dvh">
       {/* Sidebar */}
       <Sidebar />
 
@@ -132,7 +118,7 @@ export default function DashboardPage() {
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_55%)] bg-slate-950">
-          <div className="p-8 max-w-7xl mx-auto">
+          <div className="p-4 sm:p-8 max-w-7xl mx-auto">
             {loading ? (
               <div className="animate-pulse" aria-label="Carregando">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
@@ -203,7 +189,7 @@ export default function DashboardPage() {
                   {/* Transactions Table */}
                   <div className="lg:col-span-2">
                     <TransactionsTable
-                      transactions={filteredTransactions.slice(0, 5)}
+                      transactions={recentTransactions}
                       onAddNew={handleAddTransaction}
                       onExportCSV={handleExportTransactions}
                       showActions={false}
