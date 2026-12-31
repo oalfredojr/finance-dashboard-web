@@ -36,13 +36,14 @@ export function TransactionChart({
 
   const dominant = data.reduce((best, item) => (item.value > best.value ? item : best), data[0])
   const COLORS = ['#10b981', '#ef4444', '#3b82f6']
+  const DOT_CLASSES = ['bg-emerald-500', 'bg-red-500', 'bg-blue-500']
 
   return (
-    <div className="bg-slate-950 rounded-[2rem] border border-slate-800 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+    <div className="min-w-0 bg-slate-950 rounded-[2rem] border border-slate-800 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
       <div className="flex flex-col gap-5">
         <div>
           <h2 className="text-white text-2xl font-semibold">Distribuição</h2>
-          <p className="text-sm text-slate-500 mt-1">Proporção dos seus ganhos, gastos e investimentos.</p>
+          <p className="text-sm text-slate-400 mt-1">Proporção dos seus ganhos, gastos e investimentos.</p>
         </div>
 
         <div className="relative h-[300px] w-full">
@@ -78,7 +79,7 @@ export function TransactionChart({
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                <p className="text-xs uppercase tracking-[0.25em] text-slate-500">Total</p>
+                <p className="text-xs uppercase tracking-[0.25em] text-slate-400">Total</p>
                 <p className="whitespace-nowrap text-xl font-semibold text-white">
                   {formatCurrency(total)}
                 </p>
@@ -86,7 +87,7 @@ export function TransactionChart({
               </div>
             </>
           ) : (
-            <div className="flex h-full items-center justify-center rounded-3xl border border-dashed border-slate-700 bg-slate-900/70 text-slate-500">
+            <div className="flex h-full items-center justify-center rounded-3xl border border-dashed border-slate-700 bg-slate-900/70 text-slate-400">
               Nenhuma transação disponível ainda.
             </div>
           )}
@@ -96,13 +97,13 @@ export function TransactionChart({
           {data.map((item, index) => (
             <div key={item.name} className="flex items-center justify-between rounded-2xl bg-slate-900/80 px-4 py-3">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-3.5 w-3.5 rounded-full" style={{ backgroundColor: COLORS[index] }} />
+                <span className={`inline-flex h-3.5 w-3.5 shrink-0 rounded-full ${DOT_CLASSES[index]}`} />
                 <div>
                   <p className="text-white font-medium">{item.name}</p>
-                  <p className="text-sm text-slate-500">{item.percentage}% do total</p>
+                  <p className="text-sm text-slate-400">{item.percentage}% do total</p>
                 </div>
               </div>
-              <span className="text-white font-semibold">{formatCurrency(item.value)}</span>
+              <span className="shrink-0 text-white font-semibold tabular-nums">{formatCurrency(item.value)}</span>
             </div>
           ))}
         </div>

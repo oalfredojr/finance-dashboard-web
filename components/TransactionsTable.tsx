@@ -36,7 +36,7 @@ export function TransactionsTable({
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6">
         <div>
           <h2 className="text-white text-2xl font-semibold">Transações recentes</h2>
-          <p className="text-sm text-slate-500 mt-1">Veja os movimentos mais recentes da sua conta.</p>
+          <p className="text-sm text-slate-400 mt-1">Veja os movimentos mais recentes da sua conta.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {onExportCSV && (
@@ -89,7 +89,7 @@ export function TransactionsTable({
                     <span className={`inline-flex h-2.5 w-2.5 shrink-0 rounded-full ${TYPE_META[transaction.type].dot}`} />
                     <div>
                       <p className="text-white font-medium">{transaction.name}</p>
-                      <p className="text-slate-500 text-sm uppercase tracking-[0.16em]">
+                      <p className="text-slate-400 text-sm uppercase tracking-[0.16em]">
                         {TRANSACTION_TYPE_LABELS[transaction.type]}
                       </p>
                     </div>
@@ -131,7 +131,7 @@ export function TransactionsTable({
 
       {transactions.length === 0 && (
         <div className="text-center py-8">
-          <p className="text-slate-500">Nenhuma transação encontrada</p>
+          <p className="text-slate-400">Nenhuma transação encontrada</p>
         </div>
       )}
     </div>

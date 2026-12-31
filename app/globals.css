@@ -70,6 +70,75 @@ body.light .text-gray-300 {
   color: var(--text-muted) !important;
 }
 
+/* Colored amount/status text: the 300 shades used on dark surfaces are
+   unreadable on white, so darken them in the light theme (WCAG AA). */
+body.light .text-emerald-300,
+body.light .text-emerald-400,
+body.light .text-green-300,
+body.light .text-green-400,
+body.light .text-green-500 {
+  color: #047857 !important;
+}
+
+body.light .text-rose-300,
+body.light .text-rose-400,
+body.light .text-red-400,
+body.light .text-red-500 {
+  color: #be123c !important;
+}
+
+body.light .text-sky-300,
+body.light .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+body.light .text-rose-100,
+body.light .text-rose-200 {
+  color: #9f1239 !important;
+}
+
+/* Auth/form shells and inputs use gray (not slate) utilities. */
+body.light .from-gray-950 {
+  background-image: linear-gradient(to bottom right, #f8fafc, #e2e8f0) !important;
+}
+
+body.light .bg-gray-900 {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+}
+
+body.light .border-gray-800 {
+  border-color: var(--border) !important;
+}
+
+/* Keep white text on saturated button/icon backgrounds. */
+body.light .bg-green-700,
+body.light .bg-rose-700,
+body.light .bg-emerald-500,
+body.light .bg-emerald-700,
+body.light .bg-sky-700 {
+  color: #ffffff !important;
+}
+
+/* Hover states must not flip back to dark surfaces in the light theme. */
+body.light .hover\:bg-slate-900:hover,
+body.light .hover\:bg-slate-800:hover,
+body.light .hover\:bg-slate-700:hover {
+  background-color: var(--surface-muted) !important;
+}
+
+body.light .hover\:text-white:hover {
+  color: var(--foreground) !important;
+}
+
+body {
+  color-scheme: dark;
+}
+
+body.light {
+  color-scheme: light;
+}
+
 body.light .shadow-black\/10 {
   box-shadow: 0 25px 80px rgba(148, 163, 184, 0.16) !important;
 }

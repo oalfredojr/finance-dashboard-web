@@ -165,7 +165,7 @@ export default function AnalisePage() {
     return (
       <div suppressHydrationWarning className="flex h-dvh">
         <Sidebar />
-        <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
           <div className="flex-1 overflow-y-auto bg-black">
             <div className="p-4 sm:p-8 max-w-7xl mx-auto">
@@ -184,14 +184,14 @@ export default function AnalisePage() {
     return (
       <div className="flex h-dvh">
         <Sidebar />
-        <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
           <main className="flex flex-1 items-center justify-center p-4 sm:p-8">
             <div role="alert" className="max-w-lg rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-rose-100">
               <p>{loadError}</p>
               <button
                 onClick={() => currentUser && loadTransactions(currentUser.id)}
-                className="mt-4 rounded-xl bg-rose-600 px-4 py-2 font-medium text-white hover:bg-rose-500"
+                className="mt-4 rounded-xl min-h-11 bg-rose-700 px-4 py-2 font-medium text-white hover:bg-rose-800"
               >
                 Tentar novamente
               </button>
@@ -205,27 +205,27 @@ export default function AnalisePage() {
   return (
     <div suppressHydrationWarning className="flex h-dvh">
       <Sidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
         <div className="flex-1 overflow-y-auto bg-black">
           <div className="p-4 sm:p-8 max-w-7xl mx-auto">
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4 sm:gap-8">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <p className="text-sm text-slate-400 uppercase tracking-[0.24em]">Maior gasto do mês</p>
                   <p className="mt-4 text-xl font-semibold text-white">{highestExpense ? highestExpense.name : 'Nenhum registro'}</p>
                   <p className="mt-2 text-3xl font-semibold text-rose-400">
                     {highestExpense ? formatCurrency(highestExpense.amount) : 'R$ 0,00'}
                   </p>
                 </div>
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <p className="text-sm text-slate-400 uppercase tracking-[0.24em]">Maior ganho do mês</p>
                   <p className="mt-4 text-xl font-semibold text-white">{highestEarning ? highestEarning.name : 'Nenhum registro'}</p>
                   <p className="mt-2 text-3xl font-semibold text-emerald-300">
                     {highestEarning ? formatCurrency(highestEarning.amount) : 'R$ 0,00'}
                   </p>
                 </div>
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <p className="text-sm text-slate-400 uppercase tracking-[0.24em]">Taxa de economia do mês</p>
                   <p className="mt-4 text-5xl font-semibold text-white">{Math.round(economyRate)}%</p>
                   <p className="mt-2 text-sm text-slate-400">(Ganhos − gastos) ÷ ganhos de {selectedMonth} de {selectedYear}; investimentos não entram no cálculo.</p>
@@ -233,11 +233,11 @@ export default function AnalisePage() {
               </div>
 
               <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h2 className="text-white text-2xl font-semibold">Movimentação mensal</h2>
-                      <p className="text-sm text-slate-500 mt-1">Ganhos, gastos e investimentos ao longo do ano.</p>
+                      <p className="text-sm text-slate-400 mt-1">Ganhos, gastos e investimentos ao longo do ano.</p>
                     </div>
                   </div>
                   <div className="h-[360px]">
@@ -256,7 +256,7 @@ export default function AnalisePage() {
                   </div>
                 </div>
 
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+                <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                   <h2 className="text-white text-2xl font-semibold mb-4">Evolução do saldo</h2>
                   <div className="h-[360px]">
                     <ResponsiveContainer width="100%" height="100%">
@@ -272,7 +272,7 @@ export default function AnalisePage() {
                 </div>
               </div>
 
-              <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
+              <div className="rounded-[2rem] border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.8)]">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-white text-2xl font-semibold">Ranking de transações</h2>

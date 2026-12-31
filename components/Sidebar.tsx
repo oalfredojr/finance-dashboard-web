@@ -30,7 +30,7 @@ export function Sidebar() {
             <p className="text-base font-semibold tracking-tight text-white">
               Simple Finance
             </p>
-            <p className="text-xs uppercase tracking-[0.25em] text-slate-500">
+            <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
               Dashboard
             </p>
           </div>
@@ -49,7 +49,7 @@ export function Sidebar() {
               href={href}
               aria-label={label}
               aria-current={active ? 'page' : undefined}
-              className={`group flex items-center justify-center gap-3 rounded-2xl p-2 transition lg:justify-start lg:px-3 lg:py-2.5 ${
+              className={`group flex min-h-11 items-center justify-center gap-3 rounded-2xl p-2 transition lg:justify-start lg:px-3 lg:py-2.5 ${
                 active
                   ? 'bg-emerald-500/10 text-white ring-1 ring-emerald-500/30'
                   : 'text-slate-300 hover:bg-slate-900 hover:text-white'

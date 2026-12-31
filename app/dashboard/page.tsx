@@ -112,7 +112,7 @@ export default function DashboardPage() {
       <Sidebar />
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Header */}
         <Header selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} selectedYear={selectedYear} onYearChange={setSelectedYear} />
 
@@ -121,7 +121,7 @@ export default function DashboardPage() {
           <div className="p-4 sm:p-8 max-w-7xl mx-auto">
             {loading ? (
               <div className="animate-pulse" aria-label="Carregando">
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
                   {Array.from({ length: 4 }).map((_, i) => (
                     <div key={i} className="h-36 rounded-[2rem] bg-slate-900/80" />
                   ))}
@@ -133,7 +133,7 @@ export default function DashboardPage() {
                 <p>{loadError}</p>
                 <button
                   onClick={() => user && loadData(user.id)}
-                  className="mt-4 rounded-xl bg-rose-600 px-4 py-2 font-medium text-white hover:bg-rose-500"
+                  className="mt-4 rounded-xl min-h-11 bg-rose-700 px-4 py-2 font-medium text-white hover:bg-rose-800"
                 >
                   Tentar novamente
                 </button>
@@ -141,7 +141,7 @@ export default function DashboardPage() {
             ) : (
               <>
                 {/* Summary Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
                   <SummaryCard
                     title="Ganhos"
                     amount={summary?.total_earnings || 0}
@@ -185,9 +185,9 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Transactions and Chart */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8 mb-8">
                   {/* Transactions Table */}
-                  <div className="lg:col-span-2">
+                  <div className="min-w-0 lg:col-span-2">
                     <TransactionsTable
                       transactions={recentTransactions}
                       onAddNew={handleAddTransaction}
