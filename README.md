@@ -18,10 +18,13 @@ components/
 ├── SummaryCard.tsx  # Cards de resumo (Ganhos, Gastos, etc)
 ├── TransactionsTable.tsx  # Tabela de transações
 ├── TransactionChart.tsx   # Gráfico de pizza
-└── ProfileCard.tsx  # Card do perfil do usuário
+├── AuthShell.tsx / FormError.tsx / PasswordField.tsx
+├── TransactionForm.tsx / DeleteTransactionDialog.tsx
 
 lib/
-├── api.ts           # Configuração Axios com interceptors
+├── api.ts           # Axios, interceptors, erros e validação de ?next=
+├── csv.ts           # Exportação CSV de transações
+├── finance.ts       # Datas, valores BRL e resumos (com testes)
 ├── hooks.ts         # Hooks customizados para API
 └── types.ts         # Tipos TypeScript
 ```
@@ -40,7 +43,7 @@ Copie o exemplo para `.env.local` na raiz do frontend (o arquivo é ignorado pel
 ```bash
 cp .env.example .env.local
 ```
-O valor padrão já aponta para a API local: `NEXT_PUBLIC_API_URL=http://localhost:8080/api`.
+O valor padrão já aponta para a API local: `NEXT_PUBLIC_API_URL=http://localhost:8080/api`. Em build de produção a variável é obrigatória — o build falha sem ela, para não publicar apontando para localhost. Requer Node >= 20.9.
 
 ### 3. Iniciar a API
 
