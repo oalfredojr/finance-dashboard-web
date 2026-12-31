@@ -2,29 +2,50 @@
 
 import { useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import api from './api'
+import api, { validateNextPath } from './api'
 import {
+  AuthResponse,
   LoginRequest,
   RegisterRequest,
+  UpdateTransactionRequest,
   User,
   Transaction,
   CreateTransactionRequest,
 } from './types'
 
+/** The API may serialize amounts as strings; normalize at the boundary. */
+function normalizeTransaction(transaction: Transaction): Transaction {
+  return { ...transaction, amount: Number(transaction.amount) }
+}
+
+function isUser(value: unknown): value is User {
+  if (typeof value !== 'object' || value === null) return false
+  const candidate = value as Record<string, unknown>
+  return (
+    typeof candidate.id === 'string' &&
+    typeof candidate.first_name === 'string' &&
+    typeof candidate.last_name === 'string' &&
+    typeof candidate.email === 'string'
+  )
+}
+
 export const useAuth = () => {
   const router = useRouter()
 
-  const login = useCallback(async (credentials: LoginRequest) => {
-    const response = await api.post('/auth/login', credentials)
-    const { token, user } = response.data
-    localStorage.setItem('token', token)
-    localStorage.setItem('user', JSON.stringify(user))
-    router.push('/dashboard')
-    return { token, user }
-  }, [router])
+  const login = useCallback(
+    async (credentials: LoginRequest, nextPath?: string | null) => {
+      const response = await api.post<AuthResponse>('/auth/login', credentials)
+      const { token, user } = response.data
+      localStorage.setItem('token', token)
+      localStorage.setItem('user', JSON.stringify(user))
+      router.push(validateNextPath(nextPath) ?? '/dashboard')
+      return { token, user }
+    },
+    [router]
+  )
 
   const register = useCallback(async (data: RegisterRequest) => {
-    const response = await api.post('/auth/register', data)
+    const response = await api.post<User>('/auth/register', data)
     return response.data
   }, [])
 
@@ -35,11 +56,15 @@ export const useAuth = () => {
   }, [router])
 
   const getCurrentUser = useCallback((): User | null => {
-    if (typeof window !== 'undefined') {
-      const user = localStorage.getItem('user')
-      return user ? JSON.parse(user) : null
+    if (typeof window === 'undefined') return null
+    const stored = localStorage.getItem('user')
+    if (!stored) return null
+    try {
+      const parsed: unknown = JSON.parse(stored)
+      return isUser(parsed) ? parsed : null
+    } catch {
+      return null
     }
-    return null
   }, [])
 
   const isAuthenticated = useCallback((): boolean => {
@@ -55,30 +80,49 @@ export const useAuth = () => {
   )
 }
 
+export type TransactionFilters = Record<
+  string,
+  string | number | boolean | undefined
+>
+
 export const useTransactions = () => {
-  const getTransactions = useCallback(async (userId: string, filters = {}) => {
-    const response = await api.get(`/transactions/user/${userId}`, {
-      params: filters,
-    })
-    return response.data
-  }, [])
+  const getTransactions = useCallback(
+    async (userId: string, filters: TransactionFilters = {}) => {
+      const response = await api.get<Transaction[]>(
+        `/transactions/user/${userId}`,
+        { params: filters }
+      )
+      return Array.isArray(response.data)
+        ? response.data.map(normalizeTransaction)
+        : []
+    },
+    []
+  )
 
-  const createTransaction = useCallback(async (userId: string, data: CreateTransactionRequest) => {
-    const response = await api.post('/transactions', {
-      ...data,
-      user_id: userId,
-    })
-    return response.data
-  }, [])
+  const createTransaction = useCallback(
+    async (userId: string, data: CreateTransactionRequest) => {
+      const response = await api.post<Transaction>('/transactions', {
+        ...data,
+        user_id: userId,
+      })
+      return normalizeTransaction(response.data)
+    },
+    []
+  )
 
-  const updateTransaction = useCallback(async (transactionId: string, data: Partial<Transaction>) => {
-    const response = await api.patch(`/transactions/${transactionId}`, data)
-    return response.data
-  }, [])
+  const updateTransaction = useCallback(
+    async (transactionId: string, data: UpdateTransactionRequest) => {
+      const response = await api.patch<Transaction>(
+        `/transactions/${transactionId}`,
+        data
+      )
+      return normalizeTransaction(response.data)
+    },
+    []
+  )
 
   const deleteTransaction = useCallback(async (transactionId: string) => {
-    const response = await api.delete(`/transactions/${transactionId}`)
-    return response.data
+    await api.delete<void>(`/transactions/${transactionId}`)
   }, [])
 
   return useMemo(

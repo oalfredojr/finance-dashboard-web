@@ -38,3 +38,10 @@ export interface CreateTransactionRequest {
   amount: number
   type: TransactionType
 }
+
+export type UpdateTransactionRequest = Partial<CreateTransactionRequest>
+
+export interface AuthResponse {
+  token: string
+  user: User
+}
