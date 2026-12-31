@@ -2,6 +2,15 @@
 
 Dashboard financeiro moderno e responsivo construído com Next.js, TypeScript e Tailwind CSS.
 
+## 🌐 Live Demo
+
+**👉 https://finance-dashboard-web-rho.vercel.app**
+
+- **API (backend):** https://finance-dashboard-api-02m4.onrender.com — health check: https://finance-dashboard-api-02m4.onrender.com/health
+- **Backend repository:** https://github.com/oalfredojr/finance-dashboard-api
+
+> Deployed on Vercel (frontend) + Render (API) + Neon (PostgreSQL), all on free tiers. The API sleeps after inactivity, so the first request may take ~1 minute to wake up.
+
 ## 📋 Estrutura do Projeto
 
 ```
