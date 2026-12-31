@@ -36,10 +36,11 @@ npm install
 
 ### 2. Variáveis de ambiente
 
-Crie `.env.local` na raiz do frontend (o arquivo é ignorado pelo Git):
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8080/api
+Copie o exemplo para `.env.local` na raiz do frontend (o arquivo é ignorado pelo Git):
+```bash
+cp .env.example .env.local
 ```
+O valor padrão já aponta para a API local: `NEXT_PUBLIC_API_URL=http://localhost:8080/api`.
 
 ### 3. Iniciar a API
 
@@ -96,11 +97,25 @@ Segue exatamente o protótipo Figma com:
 - Componentes reutilizáveis
 - Responsivo
 
-## 🚀 Deploy Vercel
+## 🚀 Deploy na Vercel
 
-```bash
-NEXT_PUBLIC_API_URL=https://sua-api.com/api
-```
+Pré-requisito: a API (`finance-dashboard-api`) já publicada e acessível por HTTPS.
+
+1. Na [Vercel](https://vercel.com/new), clique em **Add New → Project** e importe este repositório (`finance-dashboard-web`). O preset **Next.js** é detectado automaticamente — não altere Build Command nem Output Directory.
+2. Antes de clicar em **Deploy**, abra **Environment Variables** e cadastre:
+   ```env
+   NEXT_PUBLIC_API_URL=https://<api>/api
+   ```
+   Troque `<api>` pelo domínio público da API (com o sufixo `/api`, sem barra no final). Variáveis `NEXT_PUBLIC_*` são embutidas no build, então qualquer alteração exige um novo deploy.
+3. Clique em **Deploy** e aguarde o build terminar. Anote a URL gerada (ex.: `https://finance-dashboard-web.vercel.app`).
+4. Na API, inclua essa origem em `CORS_ORIGINS` e reinicie/republique o backend, senão o navegador bloqueia as chamadas:
+   ```env
+   CORS_ORIGINS=https://finance-dashboard-web.vercel.app
+   ```
+   Se usar domínio próprio ou mais de uma origem, separe por vírgula, sem barra no final.
+5. Abra a URL da Vercel e teste login e listagem de transações. Se der erro de rede/CORS, confira `NEXT_PUBLIC_API_URL` no painel da Vercel (passo 2) e `CORS_ORIGINS` na API (passo 4).
+
+Deploys seguintes são automáticos a cada push na branch `main`.
 
 ## 📝 TODO
 
